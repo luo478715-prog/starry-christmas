@@ -208,34 +208,43 @@ body.pet-webgl-unavailable #fairy-play {left:50%;bottom:auto;top:calc(50% + 130p
 </style>
 <style id="jingjing-mobile-layout-v2">
 @media (max-width: 820px) and (orientation: portrait) {
-  /* 手机端只保留一组清晰的祝福文案，避免贺卡标题与祝福层重叠 */
+  /* 手机端：祝福固定在右上独立区域，避开圣诞树和照片查看区 */
   body:not(.intro-pending) .card-copy { display: none !important; }
   #intro-poetry { z-index: 245 !important; }
   #intro-poetry .poetry-letter {
-    top: calc(var(--view-safe-top) + 128px) !important;
-    left: 50% !important; right: auto !important;
-    width: 92vw !important; max-width: 92vw !important;
-    transform: translateX(-50%) !important;
-    padding: 8px 10px !important;
-    text-align: center !important;
+    top: calc(var(--view-safe-top) + 142px) !important;
+    left: auto !important; right: 3vw !important;
+    width: 48vw !important; max-width: 48vw !important;
+    transform: none !important;
+    padding: 8px 4px 8px 8px !important;
+    text-align: right !important;
+    border: 0 !important;
+    background: transparent !important;
   }
   #intro-poetry .poetry-to {
-    margin: 0 0 12px !important;
-    font-size: clamp(18px, 5vw, 23px) !important;
+    margin: 0 0 10px !important;
+    font-size: clamp(15px, 4vw, 19px) !important;
     line-height: 1.35 !important;
-    letter-spacing: .08em !important;
+    letter-spacing: .04em !important;
+    white-space: nowrap !important;
   }
   #intro-poetry .poetry-lines {
-    font-size: clamp(17px, 4.6vw, 21px) !important;
-    line-height: 1.72 !important;
-    letter-spacing: .02em !important;
+    font-size: clamp(14px, 3.8vw, 18px) !important;
+    line-height: 1.68 !important;
+    letter-spacing: 0 !important;
     white-space: normal !important;
+    text-align: right !important;
   }
-  #intro-poetry .poetry-line { min-height: 1.72em !important; }
-  /* 精灵动画不再额外占用顶部标题区域，祝福文字始终可见 */
+  #intro-poetry .poetry-line { min-height: 1.68em !important; }
+  /* 精灵动画的标题不占用祝福区域，照片放在下方 */
   #fairy-stage .fairy-titles { display: none !important; }
-  #fairy-stage #fairy-photo { left: 50% !important; top: 47% !important; width: min(70vw, 270px) !important; }
+  #fairy-stage #fairy-photo {
+    left: 20% !important; top: 57% !important;
+    width: min(50vw, 220px) !important;
+  }
   #fairy-stage .fairy-transport { bottom: calc(env(safe-area-inset-bottom) + 18px) !important; }
+  /* 找照片的查看卡片独立在左下，避开右上祝福 */
+  #pet-viewer { left: 3vw !important; top: 62% !important; max-width: min(58vw, 250px) !important; }
 }
 </style>
 </head>
