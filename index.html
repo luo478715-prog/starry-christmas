@@ -245,7 +245,12 @@ body.pet-webgl-unavailable #fairy-play {left:50%;bottom:auto;top:calc(50% + 130p
   #fairy-stage .fairy-transport { bottom: calc(env(safe-area-inset-bottom) + 18px) !important; }
   /* 找照片的查看卡片独立在左下，避开右上祝福 */
   #pet-viewer { left: 3vw !important; top: 62% !important; max-width: min(58vw, 250px) !important; }
+  /* 京京星星圈向下避开右侧祝福文字，减少误触 */
+  #star-rings .star-pin[data-star-guide="0"] {
+    transform: translate(-50%, calc(-50% + 58px)) !important;
+  }
 }
+
 </style>
 </head>
 <body class="intro-pending">
