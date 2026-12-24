@@ -252,9 +252,40 @@ body.pet-webgl-unavailable #fairy-play {left:50%;bottom:auto;top:calc(50% + 130p
 }
 
 </style>
+<style id="jingjing-holiday-title">
+.holiday-title {
+  position: fixed;
+  z-index: 246;
+  top: calc(var(--view-safe-top) + 18px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ead8ad;
+  font-family: Georgia, "Baskerville", "Times New Roman", serif;
+  font-size: clamp(20px, 2.65vw, 34px);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: .22em;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px #000, 0 0 8px rgba(248,212,123,.42), 0 0 20px rgba(215,138,53,.22);
+  pointer-events: none;
+  user-select: none;
+  transition: opacity .8s ease, transform .8s ease;
+}
+body.intro-pending .holiday-title { opacity: 0; transform: translate(-50%, -8px); }
+@media (max-width: 820px) and (orientation: portrait) {
+  .holiday-title {
+    top: calc(var(--view-safe-top) + 18px);
+    font-size: clamp(17px, 5vw, 23px);
+    letter-spacing: .16em;
+  }
+}
+</style>
 </head>
 <body class="intro-pending">
   <canvas id="scene" aria-label="3D 星河粒子圣诞树交互画布" tabindex="0"></canvas>
+
+  <div class="holiday-title" aria-label="Merry Christmas">MERRY CHRISTMAS</div>
 
   <section class="card-copy" aria-label="圣诞贺卡">
     <p class="card-kicker" lang="en">MERRY CHRISTMAS</p>
